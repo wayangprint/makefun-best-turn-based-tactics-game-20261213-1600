@@ -12,6 +12,14 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
+// Emberfall Tactics — entrypoint for best-turn-based-tactics-game-20261213-1600.
+// The game itself lives in game/ (canvas, no libraries, no network): a five-battle
+// grid campaign where four heroes use terrain cover, class abilities and XP growth
+// against an AI that seeks cover and focus-fires, ending in a boss fight. This
+// program copies game/ and screenshots/ to the output directory and writes the
+// judge's dossier.json.
+const ENTRY_NAME = 'Emberfall Tactics';
+
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
@@ -22,6 +30,7 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+console.log(`${ENTRY_NAME}: game and screenshots copied, dossier written to ${out}`);
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
